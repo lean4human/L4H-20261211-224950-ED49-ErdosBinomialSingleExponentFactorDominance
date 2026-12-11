@@ -24,6 +24,30 @@
           "value": "这个猜想问，是否存在一个自然密度为一的起点集合，使每个正整数下标对应的二项式系数中，指数恰为一的素数之积都严格大于重复素数幂之积。"
         }
       },
+      "review": {
+        "boundary_cases": "The counting interval excludes starting value zero, and the guard excludes lower index zero. An empty product equals one. The cutoff zero has no effect on convergence at infinity.",
+        "correspondence": {
+          "conclusion": "The set of starting values for which the single-exponent factor strictly exceeds the repeated prime-power factor at every positive lower index has natural density one.",
+          "correspondence": "Lean forms the coefficient, filters the prime divisors into the two products, and puts the repeated factor on the smaller side of the comparison. It filters each starting-value interval by the universal condition before taking the limit of real proportions.",
+          "definitions": "The two products partition the prime divisors of the binomial coefficient into primes of exponent one and primes of exponent at least two. The second product keeps every included prime power in full.",
+          "hypotheses": "The counting intervals contain positive integer starting values. The lower indices are positive integers, and the upper index of the coefficient is the sum of the two inputs.",
+          "reviewer": "site-review-IZ2Bo70ccMkVE7xj_oQ7d67HQRJwHQ_oKBBNBmjGh_U",
+          "scope": "The target is the full binomial-coefficient conjecture in Equation Twenty-Three. The consecutive-product threshold, unique exception and double-tail conjecture on printed page 361 are separate questions.",
+          "source_statement": "Erdős gives the coprime binomial factorization at the foot of printed page 361 and defines its factors on page 362. Equation Twenty-Three asks for strict dominance of the single-exponent factor for almost all starting integers and every positive lower index."
+        },
+        "dependencies": "The target imports Mathlib for binomial coefficients, natural number prime factorization, finite intervals and products, real division, and filters. Classical decidability permits the finite-set filter.",
+        "domains": "Starting values and lower indices are positive natural numbers. The exponents are taken at prime divisors of the positive binomial coefficient. The limit uses real proportions over natural cutoffs.",
+        "evidence": {
+          "audit_sha256": "ef641222713f04a319e31901437219448995218842f065f24ac8d7a25d5bb13c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9fa7016fbe2ed5f75323073f7c7a973ec895456a268a9fd7a51cef671b072203"
+        },
+        "nonvacuity": "Every positive cutoff gives an ambient interval containing that many starting values, and the index guard includes one. For instance, starting value one and lower index one yield coefficient two.",
+        "preparer": "site-publication-088edc87e2662211546190bfd1e5dc8112fbf039",
+        "reviewer": "site-review-IZ2Bo70ccMkVE7xj_oQ7d67HQRJwHQ_oKBBNBmjGh_U",
+        "source_sha256": "b9717ac6d3ec6d09c9b1b3523e15663405bc1a294465e83fdd78715fda9e6271",
+        "target_digest": "84a35af775845b7bf9b1ca18b268537474dfff79a61287009a0a8be1cd3ad9d0"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "088edc87e2662211546190bfd1e5dc8112fbf039",
         "sha256": "b9717ac6d3ec6d09c9b1b3523e15663405bc1a294465e83fdd78715fda9e6271"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "84a35af775845b7bf9b1ca18b268537474dfff79a61287009a0a8be1cd3ad9d0"
     }
   }
