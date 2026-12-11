@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224950-ED49-ErdosBinomialSingleExponentFactorDominance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $x$ and $k$, write\n$$\nB_k(x)=\\binom{x+k}{k}=U_k(x)V_k(x),\\qquad \\gcd\\bigl(U_k(x),V_k(x)\\bigr)=1.\n$$\nHere $V_k(x)$ is squarefree and every prime dividing $U_k(x)$ occurs in it with exponent at least two.\n\nErdős conjectured that for almost all positive integers $x$, the strict inequality $V_k(x)>U_k(x)$ holds for every positive integer $k$. In other words, the set\n$$\nS=\\{x\\in\\mathbb Z_{>0}:\\ \\forall k\\in\\mathbb Z_{>0},\\ V_k(x)>U_k(x)\\}\n$$\nhas natural density one. That is, $\\lim_{N\\to\\infty}|S\\cap\\{1,\\ldots,N\\}|/N=1$. Every positive $k$ uses the same set $S$ of starting values.",
+          "title": "Erdős’s conjecture on the dominance of primes occurring once in binomial coefficients",
+          "value": "The conjecture asks whether primes of exponent one collectively outweigh all repeated prime powers in these binomial coefficients at a common set of starting values of natural density one, uniformly over the positive lower index."
+        },
+        "zh": {
+          "statement": "对正整数 $x$ 和 $k$，写成\n$$\nB_k(x)=\\binom{x+k}{k}=U_k(x)V_k(x),\\qquad \\gcd\\bigl(U_k(x),V_k(x)\\bigr)=1.\n$$\n其中 $V_k(x)$ 无平方因子，且每个整除 $U_k(x)$ 的素数在其中的指数都至少为二。\n\n埃尔德什猜想，对几乎所有正整数 $x$，每个正整数 $k$ 都满足严格不等式 $V_k(x)>U_k(x)$。也就是说，集合\n$$\nS=\\{x\\in\\mathbb Z_{>0}:\\ \\forall k\\in\\mathbb Z_{>0},\\ V_k(x)>U_k(x)\\}\n$$\n的自然密度为一，即 $\\lim_{N\\to\\infty}|S\\cap\\{1,\\ldots,N\\}|/N=1$。所有正整数 $k$ 共用同一个起点集合 $S$。",
+          "title": "埃尔德什关于二项式系数中指数恰为一的素因子占优的猜想",
+          "value": "这个猜想问，是否存在一个自然密度为一的起点集合，使每个正整数下标对应的二项式系数中，指数恰为一的素数之积都严格大于重复素数幂之积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 361, the binomial factorization at the foot of the page, and printed page 362, the opening paragraph and Equation Twenty-Three.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed this conjecture in the cited journal article.",
+        "revision": "088edc87e2662211546190bfd1e5dc8112fbf039",
+        "sha256": "b9717ac6d3ec6d09c9b1b3523e15663405bc1a294465e83fdd78715fda9e6271"
+      },
+      "state": "preparing",
+      "target_digest": "84a35af775845b7bf9b1ca18b268537474dfff79a61287009a0a8be1cd3ad9d0"
+    }
+  }
 }
