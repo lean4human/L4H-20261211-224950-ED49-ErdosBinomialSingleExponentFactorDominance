@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive variables keep the input in the ordinary binomial range. The products use one as the value of an empty product.",
+      "clause": "binomial-and-coprimality",
+      "conclusion": "The prime exponents partition the coefficient into products with disjoint prime support. The products multiply to the coefficient and their greatest common divisor is one.",
+      "definitions": "Natural number choose takes the sum of the starting value and the lower index as its upper argument, and the lower index itself as its lower argument.",
+      "dependencies": "Mathlib supplies natural number binomial coefficients and the finitely supported prime factorization of each positive coefficient.",
+      "hypotheses": "The counted starting values and tested lower indices are positive. The lower index is at most the upper argument, so the binomial coefficient is positive.",
+      "nonvacuity": "Starting value one and lower index one give the coefficient two, an ordinary positive integer to which the factorization applies.",
+      "quantifiers": "The coefficient is formed for each positive starting value and every positive lower index considered at that starting value.",
+      "scope_and_credit": "Erdős gives the binomial factorization at the foot of printed page 361, before the definitions and conjecture on printed page 362.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If no prime has exponent exactly one, the product is one, in accordance with the empty-product convention in the manuscript.",
+      "clause": "exponent-one-factor",
+      "conclusion": "The result is squarefree and contains each exponent-one prime once. Coprimality places all higher prime powers in the other factor.",
+      "definitions": "The prime factor finset gives the prime divisors, and the factorization function gives their exponents. The term in the product is the prime itself.",
+      "dependencies": "The fragment uses Mathlib’s prime factor finset, natural number factorization, finite set filtering and finite products.",
+      "hypotheses": "The binomial coefficient is positive in the counted domain, and the filter requires its exponent at each included prime to equal one.",
+      "nonvacuity": "Starting value one and lower index one give the coefficient two, whose factorization supplies a prime of exponent one.",
+      "quantifiers": "At every tested pair of positive integers, the product ranges over prime divisors of that pair’s binomial coefficient that have exponent exactly one.",
+      "scope_and_credit": "The opening paragraph on printed page 362 specifies the squarefree factor of Erdős’s coprime binomial decomposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If there are no repeated prime divisors, the repeated factor equals one, including when the coefficient is itself squarefree.",
+      "clause": "repeated-prime-powers",
+      "conclusion": "Each repeated prime power appears with its full exponent, so every prime that divides this factor has exponent at least two.",
+      "definitions": "The test that the exponent is at least two matches the exponent greater than one in the paper. Each term keeps that exponent in full.",
+      "dependencies": "The construction relies on Mathlib’s factorization, finite products and natural number exponentiation for the included primes.",
+      "hypotheses": "Positivity of the coefficient allows ordinary prime factorization, and membership requires actual divisibility and repeated occurrence.",
+      "nonvacuity": "Starting value one and lower index three give the coefficient four, so the repeated factor includes the full power of two.",
+      "quantifiers": "For each coefficient the product ranges over all its prime divisors of exponent at least two, with each contributing once.",
+      "scope_and_credit": "This exponent condition is Erdős’s definition of the other binomial factor in the opening paragraph of printed page 362.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the two factors fails the strict comparison. The guard excludes index zero and includes the index equal to one.",
+      "clause": "uniform-strict-inequality",
+      "conclusion": "Lean puts the repeated factor on the left of a strict less-than sign, matching the paper’s strict greater-than sign with the single-exponent factor on its left.",
+      "definitions": "A starting value is accepted when the repeated prime-power product is strictly smaller than the single-exponent product throughout the positive index domain.",
+      "dependencies": "Classical decidability permits filtering by the universal predicate. The comparison itself uses the ordinary strict order on natural numbers.",
+      "hypotheses": "The density calculation restricts starting values to positive naturals and the predicate imposes the lower bound one on each tested index.",
+      "nonvacuity": "At each counted starting value the lower index one satisfies the guard, so the universal predicate imposes a genuine comparison.",
+      "quantifiers": "The universal quantifier over positive lower indices lies inside the starting-value predicate. The same set of accepted starting values serves every index.",
+      "scope_and_credit": "Equation Twenty-Three is Erdős’s conjecture for binomial coefficients and a common set of starting values. Equation Twenty-Two concerns two thresholds for consecutive products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff zero the interval is empty and division is total in Lean. Convergence at infinity depends only on eventual positive cutoffs.",
+      "clause": "natural-density-one",
+      "conclusion": "Convergence of this proportion to one is the natural-density-one assertion in the manuscript and expresses the paper’s almost-all condition.",
+      "definitions": "The inclusive finite interval starts at one and ends at the cutoff. The numerator counts accepted starts within that interval, and division gives their proportion.",
+      "dependencies": "Mathlib supplies intervals as finite sets, their cardinalities, real arithmetic and convergence from the at-top filter to the neighborhood of one.",
+      "hypotheses": "The interval contains exactly as many positive integers as the cutoff for each positive cutoff. Both the count and the cutoff are coerced to real numbers.",
+      "nonvacuity": "Positive cutoffs give nonempty ambient intervals of arbitrarily large size. Which starts satisfy the comparisons is the content of the conjecture.",
+      "quantifiers": "The limit ranges over increasing natural cutoffs after each positive starting value has been tested for every positive lower index.",
+      "scope_and_credit": "The density condition formalizes the almost-all quantifier in Erdős’s Equation Twenty-Three for starting values satisfying the strict comparison at every positive index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9fa7016fbe2ed5f75323073f7c7a973ec895456a268a9fd7a51cef671b072203",
+  "repository": "lean4human/L4H-20261211-224950-ED49-ErdosBinomialSingleExponentFactorDominance",
+  "reviewer_operation": "site-review-IZ2Bo70ccMkVE7xj_oQ7d67HQRJwHQ_oKBBNBmjGh_U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last displayed expression on printed page 361 introduces the binomial coefficient and its coprime decomposition. The start of page 362 specifies the exponents distinguishing the two factors. Equation Twenty-Three gives the strict direction and requires every positive lower index at almost all starting values. The frozen manuscript gives all three components explicitly, and the Lean limit counts the starting values satisfying the complete universal condition. The adjacent consecutive-product questions and the addendum on earlier equations are separate from this conjecture.",
+  "source_digest": "b9717ac6d3ec6d09c9b1b3523e15663405bc1a294465e83fdd78715fda9e6271",
+  "target_id": "proposition"
+}
