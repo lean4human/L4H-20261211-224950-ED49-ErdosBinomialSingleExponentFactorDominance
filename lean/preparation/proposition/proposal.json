@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $x$ and $k$, write\n$$\nB_k(x)=\\binom{x+k}{k}=U_k(x)V_k(x),\\qquad \\gcd\\bigl(U_k(x),V_k(x)\\bigr)=1.\n$$",
+      "id": "binomial-and-coprimality",
+      "lean_fragment": "      let m := Nat.choose (x + k) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V_k(x)=\\prod_{\\substack{p\\ \\mathrm{prime}\\\\ v_p(m)=1}}p,\\qquad",
+      "id": "exponent-one-factor",
+      "lean_fragment": "  let singleExponentPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => m.factorization p = 1)).prod (fun p => p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_k(x)=\\prod_{\\substack{p\\ \\mathrm{prime}\\\\ v_p(m)\\ge 2}}p^{v_p(m)}.",
+      "id": "repeated-prime-powers",
+      "lean_fragment": "  let repeatedPrimePowerPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => 2 ≤ m.factorization p)).prod\n      (fun p => p ^ (m.factorization p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős conjectured that for almost all positive integers $x$, the strict inequality $V_k(x)>U_k(x)$ holds for every positive integer $k$.",
+      "id": "uniform-strict-inequality",
+      "lean_fragment": "  let good (x : ℕ) : Prop :=\n    ∀ k : ℕ, 1 ≤ k →\n      let m := Nat.choose (x + k) k\n      repeatedPrimePowerPart m < singleExponentPart m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, the set\n$$\nS=\\{x\\in\\mathbb Z_{>0}:\\ \\forall k\\in\\mathbb Z_{>0},\\ V_k(x)>U_k(x)\\}\n$$\nhas natural density one. That is, $\\lim_{N\\to\\infty}|S\\cap\\{1,\\ldots,N\\}|/N=1$. Every positive $k$ uses the same set $S$ of starting values.",
+      "id": "natural-density-one",
+      "lean_fragment": "  exact Filter.Tendsto\n    (fun n : ℕ => (((Finset.Icc 1 n).filter good).card : ℝ) / (n : ℝ))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-088edc87e2662211546190bfd1e5dc8112fbf039",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines both factors using prime exponents, imposes the strict comparison simultaneously at every positive lower index for each starting value, and asserts that the proportion of such starting values tends to one.",
+      "credit": "Paul Erdős posed this conjecture in the cited journal article. The binomial factorization appears at the foot of printed page 361, and the conjecture is Equation Twenty-Three on printed page 362.",
+      "motivation": "Separate the primes that occur once in a binomial coefficient from the full powers of the primes that occur repeatedly. Erdős asks whether the first product is strictly larger for every positive lower index on a common set of starting values of natural density one.",
+      "statement": "For positive integers $x$ and $k$, write\n$$\nB_k(x)=\\binom{x+k}{k}=U_k(x)V_k(x),\\qquad \\gcd\\bigl(U_k(x),V_k(x)\\bigr)=1.\n$$\nHere $V_k(x)$ is squarefree and every prime dividing $U_k(x)$ occurs in it with exponent at least two.\n\nErdős conjectured that for almost all positive integers $x$, the strict inequality $V_k(x)>U_k(x)$ holds for every positive integer $k$. In other words, the set\n$$\nS=\\{x\\in\\mathbb Z_{>0}:\\ \\forall k\\in\\mathbb Z_{>0},\\ V_k(x)>U_k(x)\\}\n$$\nhas natural density one. That is, $\\lim_{N\\to\\infty}|S\\cap\\{1,\\ldots,N\\}|/N=1$. Every positive $k$ uses the same set $S$ of starting values.",
+      "title": "Erdős’s conjecture on the dominance of primes occurring once in binomial coefficients"
+    },
+    "zh": {
+      "contribution": "形式化命题按素因数的指数定义两个乘积，对每个起点同时检查所有正整数下标下的严格比较，并断言满足条件的起点比例趋于一。",
+      "credit": "保罗·埃尔德什在所引期刊论文中提出此猜想。二项式系数的互素分解见印刷第 361 页末，猜想见印刷第 362 页式二十三。",
+      "motivation": "将二项式系数中恰出现一次的素数与重复出现的素数的完整幂分别相乘。埃尔德什问，是否有一个自然密度为一的起点集合，使前一个乘积对每个正整数下标都严格更大。",
+      "statement": "对正整数 $x$ 和 $k$，写成\n$$\nB_k(x)=\\binom{x+k}{k}=U_k(x)V_k(x),\\qquad \\gcd\\bigl(U_k(x),V_k(x)\\bigr)=1.\n$$\n其中 $V_k(x)$ 无平方因子，且每个整除 $U_k(x)$ 的素数在其中的指数都至少为二。\n\n埃尔德什猜想，对几乎所有正整数 $x$，每个正整数 $k$ 都满足严格不等式 $V_k(x)>U_k(x)$。也就是说，集合\n$$\nS=\\{x\\in\\mathbb Z_{>0}:\\ \\forall k\\in\\mathbb Z_{>0},\\ V_k(x)>U_k(x)\\}\n$$\n的自然密度为一，即 $\\lim_{N\\to\\infty}|S\\cap\\{1,\\ldots,N\\}|/N=1$。所有正整数 $k$ 共用同一个起点集合 $S$。",
+      "title": "埃尔德什关于二项式系数中指数恰为一的素因子占优的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224950-ED49-ErdosBinomialSingleExponentFactorDominance",
+  "review_scope": {
+    "boundary_cases": "The counting interval excludes starting value zero, and the guard excludes lower index zero. An empty product equals one. The cutoff zero has no effect on convergence at infinity.",
+    "correspondence": {
+      "conclusion": "The set of starting values for which the single-exponent factor strictly exceeds the repeated prime-power factor at every positive lower index has natural density one.",
+      "correspondence": "Lean forms the coefficient, filters the prime divisors into the two products, and puts the repeated factor on the smaller side of the comparison. It filters each starting-value interval by the universal condition before taking the limit of real proportions.",
+      "definitions": "The two products partition the prime divisors of the binomial coefficient into primes of exponent one and primes of exponent at least two. The second product keeps every included prime power in full.",
+      "hypotheses": "The counting intervals contain positive integer starting values. The lower indices are positive integers, and the upper index of the coefficient is the sum of the two inputs.",
+      "reviewer": "site-review-IZ2Bo70ccMkVE7xj_oQ7d67HQRJwHQ_oKBBNBmjGh_U",
+      "scope": "The target is the full binomial-coefficient conjecture in Equation Twenty-Three. The consecutive-product threshold, unique exception and double-tail conjecture on printed page 361 are separate questions.",
+      "source_statement": "Erdős gives the coprime binomial factorization at the foot of printed page 361 and defines its factors on page 362. Equation Twenty-Three asks for strict dominance of the single-exponent factor for almost all starting integers and every positive lower index."
+    },
+    "dependencies": "The target imports Mathlib for binomial coefficients, natural number prime factorization, finite intervals and products, real division, and filters. Classical decidability permits the finite-set filter.",
+    "domains": "Starting values and lower indices are positive natural numbers. The exponents are taken at prime divisors of the positive binomial coefficient. The limit uses real proportions over natural cutoffs.",
+    "nonvacuity": "Every positive cutoff gives an ambient interval containing that many starting values, and the index guard includes one. For instance, starting value one and lower index one yield coefficient two.",
+    "preparer": "site-publication-088edc87e2662211546190bfd1e5dc8112fbf039",
+    "reviewer": "site-review-IZ2Bo70ccMkVE7xj_oQ7d67HQRJwHQ_oKBBNBmjGh_U",
+    "source_sha256": "b9717ac6d3ec6d09c9b1b3523e15663405bc1a294465e83fdd78715fda9e6271",
+    "target_digest": "84a35af775845b7bf9b1ca18b268537474dfff79a61287009a0a8be1cd3ad9d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 361, the binomial factorization at the foot of the page, and printed page 362, the opening paragraph and Equation Twenty-Three.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed this conjecture in the cited journal article.",
+    "revision": "088edc87e2662211546190bfd1e5dc8112fbf039",
+    "sha256": "b9717ac6d3ec6d09c9b1b3523e15663405bc1a294465e83fdd78715fda9e6271"
+  },
+  "source_digest": "b9717ac6d3ec6d09c9b1b3523e15663405bc1a294465e83fdd78715fda9e6271",
+  "sources": {
+    "README.md": {
+      "sha256": "b9717ac6d3ec6d09c9b1b3523e15663405bc1a294465e83fdd78715fda9e6271"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let singleExponentPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => m.factorization p = 1)).prod (fun p => p)\n  let repeatedPrimePowerPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => 2 ≤ m.factorization p)).prod\n      (fun p => p ^ (m.factorization p))\n  let good (x : ℕ) : Prop :=\n    ∀ k : ℕ, 1 ≤ k →\n      let m := Nat.choose (x + k) k\n      repeatedPrimePowerPart m < singleExponentPart m\n  exact Filter.Tendsto\n    (fun n : ℕ => (((Finset.Icc 1 n).filter good).card : ℝ) / (n : ℝ))\n    Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "84a35af775845b7bf9b1ca18b268537474dfff79a61287009a0a8be1cd3ad9d0"
+  },
+  "target_id": "proposition"
+}
